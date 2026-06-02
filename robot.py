@@ -22,10 +22,10 @@ POS_PRE_DEJAR_CONVEYOR = PoseObject(x=0.2792, y=-0.2049, z=0.1188, roll=1.0894, 
 #0.2887,-0.2049,0.0757,0.1658,1.4893,0.1757
 POS_DEJAR_CONVEYOR = PoseObject(x=0.2887, y=-0.2049, z=0.0757, roll=0.1658, pitch=1.4893, yaw=0.1757)
 
-#0.2788,0.1758,0.0698,-1.3735,1.4922,-1.405
-POS_RECOGER = PoseObject(x=0.2788, y=0.1758, z=0.0698, roll=-1.3735, pitch=1.4922, yaw=-1.405)
-#0.2806,0.1764,0.1304,-0.4217,1.4018,-0.4012
-POS_PRE_RECOGER = PoseObject(x=0.2806, y=0.1764, z=0.1304, roll=-0.4217, pitch=1.4018, yaw=-0.4012)
+#0.2832,0.1844,0.0709,-2.7418,1.5198,-2.7087
+POS_RECOGER = PoseObject(x=0.2832, y=0.1844, z=0.0709, roll=-2.7418, pitch=1.5198, yaw=-2.7087)
+#0.2921,0.184,0.1186,-1.8482,1.4938,-1.7845
+POS_PRE_RECOGER = PoseObject(x=0.2921, y=0.184, z=0.1186, roll=-1.8482, pitch=1.4938, yaw=-1.7845)
 
 #0.0376,0.2095,0.1551,2.8083,1.4893,2.8565
 POS_PRE_CENTRO = PoseObject(x=0.0376, y=0.2095, z=0.1551, roll=2.8083, pitch=1.4893, yaw=2.8565)
@@ -153,6 +153,7 @@ def Pickandplace(num_obj):
                 robot.run_conveyor(conveyor_id, speed=100, direction=ConveyorDirection.BACKWARD)
                 robot.wait(9.0)
                 robot.stop_conveyor(conveyor_id)
+                leer_sensor()
                 break
             robot.wait(0.1)    
             # Detección pieza pequeña, en este caso solo el sensor pequeño detectará la pieza.
@@ -160,6 +161,7 @@ def Pickandplace(num_obj):
                 robot.stop_conveyor(conveyor_id)
                 registrar_pieza_pequenya()
                 es_grande = False
+                leer_sensor()
                 break
         
 

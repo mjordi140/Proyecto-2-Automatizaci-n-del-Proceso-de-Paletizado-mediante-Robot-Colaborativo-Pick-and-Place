@@ -82,10 +82,12 @@ def Pickandplace(num_obj):
             robot.move_joints(atak_pieza1)
             robot.move_joints(pieza1_pick)
             robot.close_gripper(speed=100)
+            robot.move_joints(atak_pieza1)
 
             robot.move_joints(atak_conveyor)
             robot.move_joints(conveyor_place)
             robot.open_gripper(speed=100)
+            robot.move_joints(atak_conveyor)
 
             robot.move_joints(observation_pose)
             robot.run_conveyor(conveyor_id, speed=50, direction=ConveyorDirection.FORWARD)
@@ -96,10 +98,12 @@ def Pickandplace(num_obj):
             robot.move_joints(atak_afterVision)
             robot.move_joints(pick_afterVision)
             robot.close_gripper(speed=100)
+            robot.move_joints(atak_afterVision)
 
             robot.move_joints(atak_plataforma)
             robot.move_joints(sumar_pose(plataforma_base, offset[0]))  # ✅ OFFSET
             robot.open_gripper(speed=100)
+            robot.move_joints(sumar_pose(atak_plataforma, offset[0]))  # ✅ OFFSET
 
             robot.move_joints(atak_plataforma)
 
@@ -107,10 +111,12 @@ def Pickandplace(num_obj):
             robot.move_joints(atak_pieza2)
             robot.move_joints(pieza2_pick)
             robot.close_gripper(speed=100)
+            robot.move_joints(atak_pieza2)
 
             robot.move_joints(atak_conveyor)
             robot.move_joints(conveyor_place)
             robot.open_gripper(speed=100)
+            robot.move_joints(atak_conveyor)
 
             robot.move_joints(observation_pose)
             robot.run_conveyor(conveyor_id, speed=50, direction=ConveyorDirection.FORWARD)
@@ -121,10 +127,12 @@ def Pickandplace(num_obj):
             robot.move_joints(atak_afterVision)
             robot.move_joints(pick_afterVision)
             robot.close_gripper(speed=100)
+            robot.move_joints(atak_afterVision)
 
             robot.move_joints(atak_plataforma)
             robot.move_joints(sumar_pose(plataforma_base, offset[1]))  # ✅ OFFSET
             robot.open_gripper(speed=100)
+            robot.move_joints(sumar_pose(atak_plataforma, offset[1]))  # ✅ OFFSET
 
             robot.move_joints(atak_plataforma)
 
@@ -132,10 +140,12 @@ def Pickandplace(num_obj):
             robot.move_joints(atak_pieza3)
             robot.move_joints(pieza3_pick)
             robot.close_gripper(speed=100)
+            robot.move_joints(atak_pieza3)
 
             robot.move_joints(atak_conveyor)
             robot.move_joints(conveyor_place)
             robot.open_gripper(speed=100)
+            robot.move_joints(atak_conveyor)
 
             robot.move_joints(observation_pose)
             robot.run_conveyor(conveyor_id, speed=50, direction=ConveyorDirection.FORWARD)
@@ -146,12 +156,15 @@ def Pickandplace(num_obj):
             robot.move_joints(atak_afterVision)
             robot.move_joints(pick_afterVision)
             robot.close_gripper(speed=100)
+            robot.move_joints(atak_afterVision)
 
             robot.move_joints(atak_plataforma)
             robot.move_joints(sumar_pose(plataforma_base, offset[2]))  # ✅ OFFSET
             robot.open_gripper(speed=100)
+            robot.move_joints(sumar_pose(atak_plataforma, offset[2]))  # ✅ OFFSET
 
             robot.move_joints(atak_plataforma)
+            robot.move_joints(initial_pose)
 
     robot.unset_conveyor(conveyor_id)
     robot.close_connection()
